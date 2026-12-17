@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpsControl.Api/OpsControl.Api.csproj" />
+    <Project Path="src/OpsControl.Application/OpsControl.Application.csproj" />
+    <Project Path="src/OpsControl.Domain/OpsControl.Domain.csproj" />
+    <Project Path="src/OpsControl.Infrastructure/OpsControl.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpsControl.UnitTests/OpsControl.UnitTests.csproj" />
+  </Folder>
+</Solution>
