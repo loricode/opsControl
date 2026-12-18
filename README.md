@@ -15,6 +15,13 @@ cd backend && dotnet run --project src/OpsControl.Api  # API  → http://localho
 cd frontend && npm install && npm run dev              # Web  → http://localhost:5173
 ```
 
+## Pruebas y tipos
+```sh
+cd backend && dotnet test        # necesita Docker: levanta un PostgreSQL desechable
+cd frontend && npm test          # Vitest, sin API ni base de datos
+cd frontend && npm run api:types # regenera los tipos desde la API encendida
+```
+
 ## Todo en Docker
 ```sh
 docker compose --profile full up -d --build            # → http://localhost:8081

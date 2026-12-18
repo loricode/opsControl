@@ -23,9 +23,14 @@ builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 // Validación integrada de .NET 10: lee los atributos de los records de entrada de los endpoints
 builder.Services.AddValidation();
 
-// Los enums viajan como texto en el JSON ("Sales"), igual que en la base de datos
 builder.Services.ConfigureHttpJsonOptions(options =>
-    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+{
+    // Los enums viajan como texto en el JSON ("Sales"), igual que en la base de datos
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    // Un número es un número. Por defecto también se acepta "12", y el contrato OpenAPI lo declara en todas partes:
+    // el frontend recibiría "number | string" en cada contador
+    options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+});
 
 const string FrontendCors = "frontend";
 builder.Services.AddCors(options => options.AddPolicy(FrontendCors, policy =>
@@ -54,15 +59,7 @@ app.MapDataSourceEndpoints();
 app.MapImportEndpoints();
 app.MapReconciliationEndpoints();
 app.MapIncidentEndpoints();
-
-app.MapGet("/api/system/info", (IHostEnvironment env) => new
-{
-    Name = "OpsControl API",
-    Version = typeof(Program).Assembly.GetName().Version?.ToString(),
-    Environment = env.EnvironmentName,
-})
-.WithName("GetSystemInfo")
-.WithTags("System");
+app.MapSystemEndpoints();
 
 await app.RunAsync();
 
