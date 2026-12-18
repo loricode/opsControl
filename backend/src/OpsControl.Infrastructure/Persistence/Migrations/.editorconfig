@@ -1,0 +1,5 @@
+# Las migraciones las genera "dotnet ef migrations add" y no se editan a mano.
+# Marcarlas como código generado hace que los analizadores (p. ej. CA1861) no las revisen;
+# el resto del proyecto sigue con TreatWarningsAsErrors y todas las reglas activas.
+[*.cs]
+generated_code = true

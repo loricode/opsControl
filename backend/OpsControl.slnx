@@ -6,6 +6,7 @@
     <Project Path="src/OpsControl.Infrastructure/OpsControl.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/OpsControl.IntegrationTests/OpsControl.IntegrationTests.csproj" />
     <Project Path="tests/OpsControl.UnitTests/OpsControl.UnitTests.csproj" />
   </Folder>
 </Solution>

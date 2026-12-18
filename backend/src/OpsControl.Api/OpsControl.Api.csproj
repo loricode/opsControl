@@ -12,4 +12,9 @@
     <ProjectReference Include="..\OpsControl.Infrastructure\OpsControl.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Las pruebas revisan la traducción de errores a HTTP, que es interna de la API -->
+    <InternalsVisibleTo Include="OpsControl.UnitTests" />
+  </ItemGroup>
+
 </Project>

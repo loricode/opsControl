@@ -27,7 +27,8 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__OpsControl: "Host=db;Port=5432;Database=opscontrol;Username=opscontrol;Password=${POSTGRES_PASSWORD:-opscontrol_dev}"
+      ConnectionStrings__OpsControl: "Host=db;Port=5432;Database=opscontrol;Username=opscontrol;Password=${POSTGRES_PASSWORD:-opscontrol_dev};Gss Encryption Mode=Disable"
+      Database__MigrateOnStartup: "true"
     ports:
       - "8080:8080"
     depends_on:

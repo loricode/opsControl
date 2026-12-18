@@ -18,6 +18,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\OpsControl.Domain\OpsControl.Domain.csproj" />
     <ProjectReference Include="..\..\src\OpsControl.Application\OpsControl.Application.csproj" />
+    <ProjectReference Include="..\..\src\OpsControl.Infrastructure\OpsControl.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\OpsControl.Api\OpsControl.Api.csproj" />
   </ItemGroup>
 
 </Project>
