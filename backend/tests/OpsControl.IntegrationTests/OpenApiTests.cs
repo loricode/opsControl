@@ -28,12 +28,24 @@ public sealed class OpenApiTests(ApiFactory factory) : ApiTestBase(factory)
         Assert.Equal("\"string\"", version.GetProperty("type").GetRawText());
     }
 
+    [Fact]
+    public async Task TheInboxQueryStringIsCamelCaseLikeTheJson()
+    {
+        var document = await ReadDocumentAsync();
+
+        var names = document.GetProperty("paths").GetProperty("/api/incidents").GetProperty("get").GetProperty("parameters")
+            .EnumerateArray().Select(p => p.GetProperty("name").GetString());
+        Assert.Equal(["status", "priority", "rule", "assignedTo", "search", "page", "pageSize", "sort", "desc"], names);
+    }
+
+    private async Task<JsonElement> ReadSchemasAsync() =>
+        (await ReadDocumentAsync()).GetProperty("components").GetProperty("schemas");
+
     // El documento solo se publica en desarrollo
-    private async Task<JsonElement> ReadSchemasAsync()
+    private async Task<JsonElement> ReadDocumentAsync()
     {
         await using var development = _factory.WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
         using var client = development.CreateClient();
-        var document = await client.GetFromJsonAsync<JsonElement>("/openapi/v1.json");
-        return document.GetProperty("components").GetProperty("schemas");
+        return await client.GetFromJsonAsync<JsonElement>("/openapi/v1.json");
     }
 }

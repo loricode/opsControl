@@ -25,6 +25,10 @@ internal sealed class IncidentConfiguration : IEntityTypeConfiguration<Incident>
         builder.HasIndex(i => new { i.Status, i.AssignedTo });
         builder.HasIndex(i => i.SourceId);
 
+        // La búsqueda de la bandeja es ILIKE '%texto%': un B-tree no sirve si el texto no está al principio.
+        // Un índice GIN de trigramas parte el título en trozos de tres letras y encuentra el texto en cualquier posición
+        builder.HasIndex(i => i.Title).HasMethod("gin").HasOperators("gin_trgm_ops");
+
         // Una sola incidencia activa por diferencia (regla + pedido), aunque dos personas concilien a la vez.
         // Índice parcial: las ya cerradas no cuentan, porque el mismo problema puede volver otro mes
         builder.HasIndex(i => new { i.RuleCode, i.Reference }).IsUnique()

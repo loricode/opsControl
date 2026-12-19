@@ -12,8 +12,12 @@ namespace OpsControl.Application.Incidents;
 public sealed partial class IncidentService(
     IIncidentRepository incidents, IUnitOfWork unitOfWork, TimeProvider clock, ILogger<IncidentService> logger)
 {
-    public async Task<IReadOnlyList<IncidentDto>> ListAsync(IncidentStatus? status, string? assignedTo, CancellationToken cancellationToken) =>
-        [.. (await incidents.ListAsync(status, assignedTo, cancellationToken)).Select(IncidentDto.From)];
+    public async Task<PageDto<IncidentDto>> SearchAsync(IncidentSearch search, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(search);
+        var (items, total) = await incidents.SearchAsync(search, cancellationToken);
+        return new PageDto<IncidentDto>([.. items.Select(IncidentDto.From)], total, search.Page, search.PageSize);
+    }
 
     public async Task<Result<IncidentDetailDto>> GetAsync(Guid id, CancellationToken cancellationToken)
     {

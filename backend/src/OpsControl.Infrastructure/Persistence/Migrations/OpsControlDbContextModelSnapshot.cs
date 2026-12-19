@@ -20,6 +20,7 @@ namespace OpsControl.Infrastructure.Persistence.Migrations
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "pg_trgm");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("OpsControl.Domain.Importing.ImportBatch", b =>
@@ -239,6 +240,12 @@ namespace OpsControl.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("SourceId")
                         .HasDatabaseName("ix_incidents_source_id");
+
+                    b.HasIndex("Title")
+                        .HasDatabaseName("ix_incidents_title");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Title"), "gin");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Title"), new[] { "gin_trgm_ops" });
 
                     b.HasIndex("RuleCode", "Reference")
                         .IsUnique()

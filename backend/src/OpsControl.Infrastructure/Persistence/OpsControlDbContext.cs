@@ -31,6 +31,10 @@ public sealed class OpsControlDbContext(DbContextOptions<OpsControlDbContext> op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // pg_trgm (trigramas) para buscar dentro del texto. database/init ya la crea en Docker, pero la migración
+        // no puede depender de eso: una base nueva, como la de las pruebas, también la necesita
+        modelBuilder.HasPostgresExtension("pg_trgm");
+
         // Cada entidad tiene su propia clase IEntityTypeConfiguration en Persistence/Configurations
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(OpsControlDbContext).Assembly);
 

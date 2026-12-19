@@ -98,8 +98,12 @@ internal sealed class InMemoryIncidents : IIncidentRepository
 
     public Task<Incident?> GetByIdAsync(Guid id, CancellationToken cancellationToken) => Task.FromResult(Items.Find(i => i.Id == id));
 
-    public Task<IReadOnlyList<Incident>> ListAsync(IncidentStatus? status, string? assignedTo, CancellationToken cancellationToken) =>
-        Task.FromResult<IReadOnlyList<Incident>>([.. Items.Where(i => status is null || i.Status == status)]);
+    // Solo lo que las pruebas unitarias necesitan; la búsqueda de verdad es SQL y se prueba contra PostgreSQL
+    public Task<(IReadOnlyList<Incident> Items, int Total)> SearchAsync(IncidentSearch search, CancellationToken cancellationToken)
+    {
+        var all = Items.Where(i => search.Status is null || i.Status == search.Status).ToList();
+        return Task.FromResult<(IReadOnlyList<Incident>, int)>(([.. all.Skip(search.Skip).Take(search.PageSize)], all.Count));
+    }
 
     public Task<IReadOnlySet<(string RuleCode, string Reference)>> ListActiveAsync(IReadOnlyCollection<string> references, CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlySet<(string, string)>>(Items.Where(i => !i.IsClosed && references.Contains(i.Reference))

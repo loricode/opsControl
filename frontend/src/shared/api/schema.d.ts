@@ -139,7 +139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["ListIncidents"];
+        get: operations["SearchIncidents"];
         put?: never;
         post?: never;
         delete?: never;
@@ -335,7 +335,18 @@ export interface components {
         /** @enum {unknown} */
         IncidentPriority: "Low" | "Medium" | "High";
         /** @enum {unknown} */
+        IncidentSort: "Priority" | "CreatedAt" | "Reference" | null;
+        /** @enum {unknown} */
         IncidentStatus: "Open" | "InReview" | "Resolved" | "Discarded";
+        PageDtoOfIncidentDto: {
+            items: components["schemas"]["IncidentDto"][];
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+        };
         ProblemDetails: {
             type?: null | string;
             title?: null | string;
@@ -782,11 +793,18 @@ export interface operations {
             };
         };
     };
-    ListIncidents: {
+    SearchIncidents: {
         parameters: {
             query?: {
                 status?: components["schemas"]["IncidentStatus"];
+                priority?: components["schemas"]["IncidentPriority"];
+                rule?: string;
                 assignedTo?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+                sort?: components["schemas"]["IncidentSort"];
+                desc?: boolean;
             };
             header?: never;
             path?: never;
@@ -800,7 +818,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["IncidentDto"][];
+                    "application/json": components["schemas"]["PageDtoOfIncidentDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
                 };
             };
         };

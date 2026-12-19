@@ -1,7 +1,10 @@
-import { Alert, Box, Skeleton } from '@mui/material'
+import AddIcon from '@mui/icons-material/Add'
+import { Alert, Box, Button, Skeleton } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { ErrorNotice } from '../../shared/ui/ErrorNotice'
 import { PageHeader } from '../../shared/ui/PageHeader'
+import { CreateSourceDialog } from './CreateSourceDialog'
 import { SourceCard } from './SourceCard'
 import { sourcesQuery } from './sourcesApi'
 
@@ -28,10 +31,16 @@ function SourceList() {
 }
 
 export function SourcesPage() {
+  const [creating, setCreating] = useState(false)
   return (
     <>
-      <PageHeader title="Fuentes de datos" description="Los sistemas de los que llegan los archivos. Cada fuente sabe qué columnas espera y con qué reglas se valida." />
+      <PageHeader
+        title="Fuentes de datos"
+        description="Los sistemas de los que llegan los archivos. Cada fuente sabe qué columnas espera y con qué reglas se valida."
+        action={<Button variant="contained" startIcon={<AddIcon />} onClick={() => setCreating(true)}>Nueva fuente</Button>}
+      />
       <SourceList />
+      <CreateSourceDialog open={creating} onClose={() => setCreating(false)} />
     </>
   )
 }

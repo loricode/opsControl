@@ -114,7 +114,8 @@ public sealed class IncidentApiTests(ApiFactory factory) : ApiTestBase(factory)
         return (await ListAsync()).Single(i => Text(i, "ruleCode") == rule).GetProperty("id").GetGuid();
     }
 
-    private async Task<List<JsonElement>> ListAsync() => [.. (await Client.GetFromJsonAsync<JsonElement>($"{Url}?status=Open")).EnumerateArray()];
+    private async Task<List<JsonElement>> ListAsync() =>
+        [.. (await Client.GetFromJsonAsync<JsonElement>($"{Url}?status=Open")).GetProperty("items").EnumerateArray()];
 
     private async Task<JsonElement> ActAsync(Guid id, string action, object body, string name, string role, HttpStatusCode expected)
     {

@@ -21,6 +21,15 @@ export const routes: RouteObject[] = [
             // Su código se descarga al entrar por primera vez, no al abrir la aplicación
             lazy: async () => ({ Component: (await import('../features/sources/SourcesPage')).SourcesPage }),
           },
+          {
+            path: 'importaciones',
+            children: [
+              { index: true, lazy: async () => ({ Component: (await import('../features/imports/ImportsPage')).ImportsPage }) },
+              // El lote va en la dirección: se puede recargar, compartir o abrir en otra pestaña
+              { path: ':batchId', lazy: async () => ({ Component: (await import('../features/imports/ImportDetailPage')).ImportDetailPage }) },
+            ],
+          },
+          { path: 'incidencias', lazy: async () => ({ Component: (await import('../features/incidents/IncidentsPage')).IncidentsPage }) },
           { path: '*', Component: NotFoundPage },
         ],
       },
